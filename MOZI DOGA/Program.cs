@@ -201,7 +201,24 @@ namespace MOZI_DOGA
         // 5. FELADAT – 15 pont
         private static void ElsoSzabadHely()
         {
+            Console.Clear();
+
             Console.WriteLine("TODO: a legkisebb számú szabad hely megkeresése.");
+
+            Console.WriteLine();
+
+            for (int i = 0; i < Foglalt.Length; i++)
+            {
+                if (Foglalt[i] == false)
+                {
+                    Console.WriteLine($"A legkisebb számú szabad hely: {i + 1}");
+                    Console.ReadLine();
+                    return;
+                }
+            }
+
+            Console.WriteLine("Nincs szabad hely!");
+            Console.ReadLine();
         }
     }
 }

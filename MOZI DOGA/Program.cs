@@ -100,7 +100,34 @@ namespace MOZI_DOGA
         // 2. FELADAT – 25 pont
         private static void Foglalas()
         {
+            Console.Clear();
+
             Console.WriteLine("TODO: helyszám bekérése, ellenőrzése, foglalás.");
+
+            Console.WriteLine();
+
+            Console.Write("Add meg, hogy melyik helyre szeretnél ülni (1-20): ");
+            int helyszam = Convert.ToInt32(Console.ReadLine());
+
+            if (helyszam > 20 || helyszam < 1)
+            {
+                Console.WriteLine("Hiba! 1-20 között adj meg számot!");
+                Console.ReadLine();
+                return;
+            }
+
+            if (Foglalt[helyszam - 1] == true)
+            {
+                Console.WriteLine("Hiba! A hely már foglalt!");
+                Console.ReadLine();
+                return;
+            }
+
+            Foglalt[helyszam - 1] = true;
+            Console.WriteLine($"Sikeres foglalás! A hely ára: {HelyAra(helyszam)}");
+
+            Console.ReadLine();
+
         }
 
         // 3. FELADAT – 20 pont

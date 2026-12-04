@@ -70,7 +70,31 @@ namespace MOZI_DOGA
         // 1. FELADAT – 15 pont
         private static void HelyekKiirasa()
         {
+            Console.Clear();
+
             Console.WriteLine("TODO: mind a 20 hely száma, O/X állapota és jegyára.");
+
+            Console.WriteLine();
+
+            string igaz = "";
+
+            for (int i = 0; i < Foglalt.Length; i++)
+            {
+
+                if (Foglalt[i] == true)
+                {
+                    igaz = "X";
+                }
+                else
+                {
+                    igaz = "O";
+                }
+
+                Console.WriteLine($"{i + 1}. Hely: {igaz}   Ára: {HelyAra(i)}");
+            }
+
+            Console.ReadLine();
+
         }
 
         // 2. FELADAT – 25 pont

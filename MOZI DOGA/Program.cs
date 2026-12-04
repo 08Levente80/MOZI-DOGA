@@ -165,7 +165,37 @@ namespace MOZI_DOGA
         // 4. FELADAT – 25 pont
         private static void Statisztika()
         {
+            Console.Clear();
+
             Console.WriteLine("TODO: foglalt/szabad helyek, bevétel és kihasználtság.");
+
+            Console.WriteLine();
+
+            int szabad = 0;
+            int foglalt = 0;
+            int bevetel = 0;
+
+            for (int i = 0; i < Foglalt.Length; i++)
+            {
+                if (Foglalt[i] == true)
+                {
+                    foglalt++;
+                    bevetel += HelyAra(i + 1);
+                }
+                else
+                {
+                    szabad++;
+                }
+
+            }
+
+            float kihasznaltsag = (float)foglalt / 20 * 100;
+
+            Console.WriteLine($"Szabad helyek száma: {szabad}, Foglalt helyek száma: {foglalt}");
+            Console.WriteLine($"A mozi bevétele a jelenlegi foglalásokból: {bevetel}");
+            Console.WriteLine($"A mozi helyeinek kihasználtsága: {kihasznaltsag}%");
+
+            Console.ReadLine();
         }
 
         // 5. FELADAT – 15 pont

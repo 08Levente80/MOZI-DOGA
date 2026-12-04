@@ -133,7 +133,33 @@ namespace MOZI_DOGA
         // 3. FELADAT – 20 pont
         private static void Lemondas()
         {
+            Console.Clear();
+
             Console.WriteLine("TODO: egy meglévő foglalás lemondása.");
+
+            Console.WriteLine();
+
+            Console.Write("Add meg, hogy melyik helyet szeretnéd lemondani (1-20): ");
+            int lemondas = Convert.ToInt32(Console.ReadLine());
+
+            if (lemondas > 20 || lemondas < 1)
+            {
+                Console.WriteLine("Hiba! 1-20 között adj meg számot!");
+                Console.ReadLine();
+                return;
+            }
+
+            if (Foglalt[lemondas - 1] == false)
+            {
+                Console.WriteLine("Hiba! A hely még szabad!");
+                Console.ReadLine();
+                return;
+            }
+
+            Foglalt[lemondas - 1] = false;
+            Console.WriteLine("Sikeresen lemondtad a helyed!");
+
+            Console.ReadLine();
         }
 
         // 4. FELADAT – 25 pont

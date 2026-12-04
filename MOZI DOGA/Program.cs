@@ -18,6 +18,8 @@ namespace MOZI_DOGA
 
             while (true)
             {
+                Console.Clear();
+
                 Console.WriteLine();
                 Console.WriteLine("========== MOZI – HELYFOGLALÁS ==========");
                 Console.WriteLine("1. Helyek megjelenítése");
@@ -38,7 +40,7 @@ namespace MOZI_DOGA
                     case 4: Statisztika(); break;
                     case 5: ElsoSzabadHely(); break;
                     case 0: return;
-                    default: Console.WriteLine("Nincs ilyen menüpont."); break;
+                    default: Console.WriteLine("Nincs ilyen menüpont."); Console.ReadLine(); break;
                 }
             }
         }
